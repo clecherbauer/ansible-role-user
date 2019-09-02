@@ -1,0 +1,49 @@
+---
+
+- name: create user group(s) for {{ user_name }}
+  group:
+    name: "{{ item }}"
+    state: present
+  with_items: "{{ user_groups }}"
+
+- name: create user {{ user_name }}
+  user:
+    name: "{{ user_name }}"
+    password: "{{ user_pass | password_hash('sha512') }}"
+    append: yes
+    groups: "{{ (user_groups | join(',')) }}"
+    shell: "{{ user_shell }}"
+    createhome: yes
+    state: present
+  when: user_remove is not defined
+
+- name: set up authorized keys for {{ user_name }}
+  authorized_key:
+    user: "{{ user_name }}"
+    key: "{{ item }}"
+  with_file: "{{ public_keys }}"
+  when: user_remove is not defined
+
+- name: install sudo package
+  package:
+    name: sudo
+    state: present
+
+- name: setup sudoers.d
+  lineinfile:
+    dest: /etc/sudoers
+    line: "#includedir /etc/sudoers.d"
+    regexp: "^#includedir /etc/sudoers.d"
+    validate: "visudo -cf %s"
+    state: present
+  when: allow_passwordless_sudo == true
+
+- name: setup passwordless sudo
+  template:
+    src: deploy_user.j2
+    dest: "/etc/sudoers.d/{{ user_name }}"
+    owner: root
+    group: root
+    mode: 0440
+    validate: "visudo -cf %s"
+  when: allow_passwordless_sudo == true

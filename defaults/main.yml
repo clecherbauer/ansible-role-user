@@ -1,0 +1,28 @@
+---
+
+# name of the user
+user_name: selbstmade
+
+# password
+user_pass: "somepass12345"
+
+# Additional groups (csl)
+user_groups: []
+
+# users shell
+user_shell: /bin/bash
+
+# List of public key files for user's .ssh/authorized_keys (one per line)
+public_keys:
+  - ~/.ssh/id_rsa.pub
+
+# Enable passwordless sudo
+allow_passwordless_sudo: true
+
+# change the password of the user - default off
+#update_password: true
+
+# delete the user - default off
+#user_remove: true
+
+

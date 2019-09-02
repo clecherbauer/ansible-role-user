@@ -1,0 +1,10 @@
+galaxy_info:
+  role_name: user
+  author: selbstmade.ch
+  description: user
+  company: selbstmade.ch
+  license: license MIT
+  min_ansible_version: 2.8.1
+  galaxy_tags: []
+
+dependencies: []

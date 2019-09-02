@@ -1,0 +1,8 @@
+---
+- hosts: local
+
+  roles:
+    - role: .
+      user_name: myusername
+      user_pass: {{ my_vault_secret_user_password }}
+
