@@ -27,7 +27,7 @@
   authorized_key:
     user: "{{ user_name }}"
     key: "{{ item }}"
-  with_items: "{{ authorized_keys }}"
+  with_items: "{{ user_authorized_keys }}"
   when: user_remove is not defined
 
 - name: install sudo package
