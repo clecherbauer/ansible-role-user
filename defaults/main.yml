@@ -12,9 +12,8 @@ user_groups: []
 # users shell
 user_shell: /bin/bash
 
-# List of public key files for user's .ssh/authorized_keys (one per line)
-public_keys:
-  - ~/.ssh/id_rsa.pub
+# List of public keys  for user's .ssh/authorized_keys
+authorized_keys: []
 
 # Enable passwordless sudo
 allow_passwordless_sudo: true
