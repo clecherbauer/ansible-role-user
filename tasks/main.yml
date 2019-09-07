@@ -38,6 +38,10 @@
   with_items: "{{ user_authorized_keys }}"
   when: user_remove is not defined
 
+- name: change owner of .ssh directory and its content"
+  shell: |
+    chown -R {{ user_name }}:{{ user_name }} /home/{{ user_name }}/.ssh/id_rsa
+
 - name: install sudo package
   package:
     name: sudo
