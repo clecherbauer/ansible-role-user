@@ -23,7 +23,7 @@
     state: directory
     owner: "{{ user_name }}"
     group: "{{ user_name }}"
-    mode: 700
+    mode: 0700
 
 - name: generate ssh key for user "{{ user_name }}"
   openssh_keypair:
